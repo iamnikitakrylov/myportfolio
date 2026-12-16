@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио кейсов</title>
+<meta name="claude:search" content="Одностраничное портфолио специалиста по автоматизации бизнес-процессов и AI-агентам. Кнопками переключаются разделы: главная, обо мне, четыре кейса, контакты. Бежевая скруглённая карточка на серо-голубом фоне с вертикальной линией и крупным жирным заголовком, как шаблон Creative Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;700;800;900&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* layout: beige rounded card on grey-blue field, left rail with vertical label, button nav on top */
+:root{--bg:#EEF0F7;--card:#F0EADC;--ink:#2E2E2E;--olive:#5B5A3F;--soft:#4A4A44;--ph:#E6DFCD;--font-d:'Montserrat','Arial Black',sans-serif;--font-b:'Inter',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1E26;--card:#2A2822;--ink:#F0EADC;--olive:#C9C48F;--soft:#CFC9B8;--ph:#34312A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1E26;--card:#2A2822;--ink:#F0EADC;--olive:#C9C48F;--soft:#CFC9B8;--ph:#34312A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.5;padding:20px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.card{max-width:1180px;margin:0 auto;background:var(--card);border-radius:36px;padding:28px 36px 40px 36px;position:relative;display:grid;grid-template-columns:44px 1fr;gap:28px}
+.rail{display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail i{flex:1;width:2px;background:var(--olive);opacity:.5;min-height:60px}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px var(--font-d);letter-spacing:4px;color:var(--olive);text-transform:uppercase;white-space:nowrap}
+.main{min-width:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.nav button,.chips button{border:2px solid var(--olive);background:transparent;color:var(--olive);border-radius:999px;padding:8px 18px;font:700 14px var(--font-d);transition:background .15s,color .15s}
+.nav button:hover,.chips button:hover{background:var(--ph)}
+.nav button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--olive);color:var(--card)}
+.view{display:none}
+.view.on{display:block}
+.eyebrow{font:600 13px var(--font-b);letter-spacing:4px;text-transform:uppercase;color:var(--olive);margin:0 0 12px}
+.big{font-size:clamp(44px,9vw,104px);font-weight:800;line-height:1;letter-spacing:-1px}
+.big em{font-style:normal;color:var(--olive);display:block}
+h2{font-size:clamp(28px,4.5vw,44px);font-weight:800;line-height:1.1;margin-bottom:20px}
+.lead{max-width:62ch;font-size:18px;color:var(--soft);margin:24px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta button{border:0;background:var(--olive);color:var(--card);border-radius:999px;padding:12px 24px;font:700 15px var(--font-d)}
+.cta button.alt{background:transparent;color:var(--olive);border:2px solid var(--olive)}
+.ph{background:var(--ph);border:3px solid var(--olive);border-radius:24px;padding:20px;min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--olive);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.lbl{font:700 13px var(--font-d);letter-spacing:3px;text-transform:uppercase;color:var(--olive);margin:0 0 6px}
+p{margin:0 0 12px}
+ul{margin:0;padding-left:20px;color:var(--soft)}
+li{margin-bottom:6px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 0;align-items:center}
+.row b{font:800 28px var(--font-d);color:var(--olive)}
+.metrics{display:flex;flex-wrap:wrap;gap:12px 36px;margin:8px 0 24px}
+.metrics div{min-width:120px}
+.metrics strong{display:block;font:800 40px var(--font-d);color:var(--olive);line-height:1}
+.metrics span{font-size:13px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{border:2px solid var(--olive);color:var(--olive);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.case{display:none}
+.case.on{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 24px}
+.flow span{background:var(--ph);border:2px solid var(--olive);border-radius:14px;padding:8px 14px;font-weight:600;font-size:14px}
+.flow i{color:var(--olive);font-style:normal;font-weight:800}
+.note{font-size:13px;color:var(--olive);margin-top:20px}
+a{color:var(--olive);font-weight:600}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);margin:8px 0 12px}.node{position:relative;background:var(--ph);border:3px solid var(--olive);border-radius:20px;padding:14px 12px;margin-right:22px}.node:last-child{margin-right:0}.node:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);width:22px;text-align:center;color:var(--olive);font-weight:800}.node b{display:block;font:800 15px var(--font-d);color:var(--olive)}.node small{display:block;font-size:12.5px;color:var(--soft);line-height:1.35;margin-top:4px}.loop{border:2px dashed var(--olive);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--olive);font-weight:600;margin-bottom:24px}.sched{width:100%;border-collapse:collapse;font-size:14px}.sched th{text-align:left;font:700 12px var(--font-d);letter-spacing:2px;text-transform:uppercase;color:var(--olive);padding:6px 10px}.sched td{padding:9px 10px}.sched tr:nth-child(even) td{background:var(--ph)}.st{display:inline-block;border:2px solid var(--olive);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;color:var(--olive);white-space:nowrap}.st.ok{background:var(--olive);color:var(--card)}.st.late{border-style:dashed}@media (max-width:760px){.pipe{grid-template-columns:1fr;gap:24px}.node{margin-right:0}.node:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}}
+@media (max-width:640px){.card{grid-template-columns:1fr;padding:20px 18px 28px;border-radius:28px}.rail{display:none}}
+</style>
+
+<div class="card">
+  <aside class="rail" aria-hidden="true"><i></i></aside>
+  <main class="main">
+    <nav class="nav" aria-label="Разделы">
+      <button data-go="home" aria-pressed="true">Главная</button>
+      <button data-go="about" aria-pressed="false">Обо мне</button>
+      <button data-go="cases" aria-pressed="false">Кейсы</button>
+      <button data-go="contact" aria-pressed="false">Контакты</button>
+    </nav>
+
+    <section class="view on" id="v-home">
+      <p class="eyebrow">Портфолио кейсов</p>
+      <h1 class="big">Никита<em>Крылов</em></h1>
+      <p class="lead">Строю системы, которые убирают ручную работу: AI-агенты, интеграции между сервисами и внутренние инструменты.</p>
+      <div class="cta"><button data-go="cases">Смотреть кейсы</button><button class="alt" data-go="contact">Связаться</button></div>
+    </section>
+
+    <section class="view" id="v-about">
+      <p class="eyebrow">Обо мне</p>
+      <h2>Автоматизация процессов и AI-агенты</h2>
+      <div class="grid2">
+        <div>
+          <p class="lbl">Опыт</p>
+          <p><b>Benchmark Executive</b><br>Сентябрь 2024 — настоящее время<br>Автоматизация процессов, CRM, интеграции, AI-агенты.</p>
+          <p><b>НОРБИТ</b><br>Июнь — август 2023</p>
+        </div>
+        <div>
+          <p class="lbl">Образование</p>
+          <p>СПбПУ, магистратура, 2024–2026<br>Финансовый университет, бакалавриат, 2020–2024<br>АкварИИум, 2025</p>
+        </div>
+      </div>
+      <p class="lbl" style="margin-top:20px">Стек</p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>JavaScript</span><span>React</span><span>Docker</span><span>LLM API (OpenAI, Anthropic)</span><span>n8n</span><span>Power Automate</span><span>Zoho CRM / Recruit / Forms</span><span>Deluge</span><span>Blueprint</span><span>Webhooks</span><span>REST API</span><span>OAuth2</span><span>MS Graph / Teams</span><span>Robokassa</span><span>Power BI</span></div>
+    </section>
+
+    <section class="view" id="v-cases">
+      <p class="eyebrow">Кейсы</p>
+      <div class="chips" role="group" aria-label="Выбор кейса">
+        <button data-case="parser" aria-pressed="true">01 Парсер резюме</button>
+        <button data-case="agent" aria-pressed="false">02 AI-агент лидов</button>
+        <button data-case="pay" aria-pressed="false">03 Контур оплат</button>
+        <button data-case="cab" aria-pressed="false">04 Портал сотрудника</button>
+        <button data-case="portal" aria-pressed="false">05 Корпоративный портал</button>
+      </div>
+
+      <article class="case on" id="c-parser">
+        <h2>Парсер резюме</h2>
+        <div class="metrics"><div><strong>30 с</strong><span>вместо 10 минут</span></div><div><strong>50 000+</strong><span>кандидатов в базе, с которой работает сервис</span></div><div><strong>до 20</strong><span>резюме за одну загрузку</span></div></div>
+        <div class="grid2">
+          <div><p class="lbl">Задача</p><p>Встроенный парсер Zoho Recruit извлекал только контакты: у 76,6% созданных им карточек не было должности. Остальное вносили вручную, около 10 минут на резюме. В базе более 50 000 кандидатов, и 40,7% из них создал встроенный парсер.</p></div>
+          <div><p class="lbl">Решение</p><p>Сервис принимает резюме (PDF, DOCX, RTF), через LLM заполняет все поля карточки, включая кастомные, и определяет уровень, отрасли и нормализованную должность. Перед отправкой данные можно проверить и поправить. При повторной загрузке обновляет карточку, а не создаёт дубль. Вход через аккаунт Zoho. Защищён как магистерская работа.</p></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Схема</p>
+        <div class="pipe"><div class="node"><b>Загрузка</b><small>вход через Zoho, до 20 файлов</small></div><div class="node"><b>Текст</b><small>извлечение из PDF, DOCX, RTF</small></div><div class="node"><b>OpenAI API</b><small>поля карточки и аналитический профиль</small></div><div class="node"><b>Проверка</b><small>поиск дублей, предпросмотр и правка</small></div><div class="node"><b>Zoho Recruit</b><small>карточка кандидата</small></div></div>
+        <style>.shots{display:grid;gap:18px;margin-top:8px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border:3px solid var(--olive);border-radius:20px}.shots figcaption{font-size:13px;color:var(--soft);margin-top:6px}</style>
+        <div class="shots"><figure><img src="img/parser-1.jpg" alt="Предпросмотр карточки: слева резюме, справа контакты и текущая позиция" loading="lazy"><figcaption>Шаг 2. Предпросмотр: слева резюме, справа заполненные контакты, должность и нормализованная должность.</figcaption></figure><figure><img src="img/parser-2.jpg" alt="AI-оценка: уровень, масштаб компании, отрасли, саммари" loading="lazy"><figcaption>AI-оценка: уровень, масштаб компании, траектория, P&amp;L, отрасли и саммари. Всё можно поправить вручную.</figcaption></figure><figure><img src="img/parser-3.jpg" alt="Образование и кнопка отправки в Zoho Recruit" loading="lazy"><figcaption>Шаг 3. Опыт и образование таблицами и отправка карточки в Zoho Recruit.</figcaption></figure></div>
+        <p class="note"><b>Все данные на скриншотах тестовые и ненастоящие.</b> Кандидат, компании, контакты и цифры в резюме выдуманы для демонстрации, реальных людей и организаций за ними нет.</p>
+        <p class="lbl" style="margin-top:20px">Роль и стек</p>
+        <p>Проект инициирован и реализован самостоятельно: анализ базы, промпт, код, интерфейс, деплой на внутренний сервер.</p>
+        <div class="tags"><span>FastAPI</span><span>React</span><span>OpenAI API</span><span>Docker</span><span>Nginx</span><span>GitHub Actions</span><span>Zoho Recruit API</span><span>OAuth2</span></div>
+      </article>
+
+      <article class="case" id="c-agent">
+        <h2>AI-агент квалификации лидов</h2>
+        <div class="metrics"><div><strong>07.2026</strong><span>в работе с июля</span></div><div><strong>3</strong><span>решения агента по каждому лиду</span></div><div><strong>1</strong><span>должность исключена за счёт агента</span></div></div>
+        <div class="grid2">
+          <div><p class="lbl">Задача</p><p>Лиды попадают в CRM из разных источников: клиент оставляет заявку или заполняет анкету. Каждого нужно было разобрать вручную: привести должность и компанию к единому виду, понять, подходит ли он под ICP, выбрать карьерного консультанта и начать переписку.</p></div>
+          <div><p class="lbl">Что решает агент сам</p><ul><li>Нормализует указанные должность и компанию.</li><li>Оценивает по анкете, подходит ли лид под ICP.</li><li>Подбирает одного или нескольких карьерных консультантов по их экспертизам и зонам.</li><li>Ведёт переписку с лидом, опираясь на записи в краткосрочной памяти.</li><li>Релевантному лиду предлагает на выбор подобранных консультантов и назначает встречу.</li><li>Нерелевантному отправляет гайд как полезный материал и честно пишет, что наш формат ему не подходит, и корректно прощается.</li></ul><p class="lbl">Что делает человек</p><p>Валидирует решения агента перед тем, как они вступят в силу.</p></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Схема</p>
+        <div class="flow"><span>Заявка или анкета</span><i>→</i><span>Zoho CRM</span><i>→</i><span>n8n + LLM</span><i>→</i><span>Валидация человеком</span><i>→</i><span>Переписка с лидом</span></div>
+        <p class="lbl" style="margin-top:20px">Пример на вымышленных данных</p>
+        <div class="grid2"><div><p class="lbl">Вход (анкета)</p><ul><li>Должность: «зам. ком. директора по продажам»</li><li>Компания: «ООО Ромашка Трейд»</li><li>Запрос: переход на позицию руководителя направления</li></ul></div><div><p class="lbl">Решение агента</p><ul><li>Должность: «Заместитель коммерческого директора»</li><li>Компания: «Ромашка Трейд»</li><li>ICP: подходит, уровень и запрос соответствуют</li><li>Консультанты: А (продажи), Б (смена роли), ждут валидации</li><li>Дальше: лиду предлагают выбрать консультанта и назначают встречу. Если бы лид не подошёл, ему ушёл бы гайд с честным отказом.</li></ul></div></div>
+        <p class="note"><b>Пример на вымышленных данных.</b> Реальных лидов и компаний здесь нет.</p>
+        <p class="lbl" style="margin-top:20px">Контроль качества</p>
+        <p>Решения агента проверяет человек. Качество работы отражается в отчёте, все действия агента пишутся в логи.</p>
+        <p class="lbl" style="margin-top:20px">Результат</p>
+        <p>Агент работает с июля 2026 года. За счёт него исключена одна должность, сотрудник переведён на другие задачи.</p>
+        <div class="tags"><span>n8n</span><span>LLM API</span><span>Zoho CRM</span></div>
+      </article>
+
+      <article class="case" id="c-pay">
+        <h2>Контур оплат и рассрочек</h2>
+        <div class="metrics"><div><strong>4</strong><span>сценария в n8n</span></div><div><strong>2–3</strong><span>части в рассрочке</span></div><div><strong>10:00</strong><span>ежедневное автовыставление</span></div><div><strong>12.2026</strong><span>введено в промышленную эксплуатацию</span></div></div>
+        <div class="grid2">
+          <div><p class="lbl">Задача</p><p>Пакет услуг можно оплатить сразу или в рассрочку на 2–3 месяца. Раньше счета и статусы оплат приходилось вести вручную. Нужно было автоматизировать этот процесс целиком.</p></div>
+          <div><p class="lbl">Решение</p><p>Клиент открывает лендинг по ссылке из заказа и выбирает оплату целиком или в 2–3 части. n8n создаёт счёт в Robokassa, записывает план в Zoho и заводит будущие части как «Запланирован». Крон выставляет счёт на очередную часть, а уведомление Robokassa с проверкой подписи переводит счёт в «Оплачен». Клиенту автоматически отправляются ссылка на очередной счёт и напоминания об оплате: в Telegram с аккаунта (не от бота) и на почту.</p></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Схема</p>
+        <div class="pipe"><div class="node"><b>Лендинг</b><small>выбор: целиком или 2–3 части</small></div><div class="node"><b>n8n</b><small>4 сценария: данные заказа, счёт, автовыставление, уведомления</small></div><div class="node"><b>Zoho CRM</b><small>заказ и счета со статусами</small></div><div class="node"><b>Robokassa</b><small>счёт и ссылка на оплату</small></div><div class="node"><b>Webhook</b><small>проверка подписи, статус «Оплачен»</small></div></div><div class="loop">↺ Каждый день в 10:00 cron находит части с наступившей датой и выставляет на них счёт</div><div class="loop">✉ После выставления счёта клиент получает ссылку на оплату и напоминания в Telegram (от аккаунта, не от бота) и на почту</div>
+        <div class="grid2"><div><p class="lbl">График рассрочки</p><div style="overflow-x:auto"><table class="sched"><thead><tr><th>Платёж</th><th>Дата</th><th>Сумма</th><th>Статус</th></tr></thead><tbody><tr><td>1 из 3</td><td>05.01</td><td>30 000 ₽</td><td><span class="st ok">Оплачен</span></td></tr><tr><td>2 из 3</td><td>05.02</td><td>30 000 ₽</td><td><span class="st">Выставлен</span></td></tr><tr><td>3 из 3</td><td>05.03</td><td>30 000 ₽</td><td><span class="st late">Запланирован</span></td></tr></tbody></table></div></div><div><p class="lbl">Статусы счёта в CRM</p><div class="flow"><span class="st late">Запланирован</span><i>→</i><span class="st">Выставлен</span><i>→</i><span class="st ok">Оплачен</span></div><p style="font-size:14px;color:var(--soft)">После оплаты уменьшается счётчик оставшихся частей, а при последней заказ помечается как полностью оплаченный.</p></div></div><p class="note">Пример на вымышленных данных.</p>
+        <p class="lbl" style="margin-top:20px">Защита данных и платежей</p>
+        <ul><li>Карточные данные клиента не проходят через n8n и CRM: оплата идёт на стороне платёжного сервиса, в CRM попадает только статус.</li><li>Каждое уведомление об оплате проверяется по криптографической подписи. Запрос без верной подписи не меняет статус счёта.</li><li>Счета создаются подписанными запросами (JWT, HMAC), сумма берётся из заказа в CRM, а не из данных страницы.</li></ul>
+        <p class="lbl" style="margin-top:20px">Результат</p>
+        <p>Решение введено в промышленную эксплуатацию в декабре 2026 года. Выставление счетов, смена статусов и график рассрочки идут без ручных действий.</p>
+        <div class="tags"><span>n8n</span><span>Zoho CRM</span><span>Robokassa</span><span>Webhooks</span><span>JWT / HMAC</span><span>Cron</span><span>Telegram</span><span>Email</span></div>
+      </article>
+
+      <article class="case" id="c-portal">
+        <h2>Корпоративный портал с учётом отпусков</h2>
+        <div class="metrics"><div><strong>14</strong><span>сервисов компании в одном окне</span></div><div><strong>2</strong><span>уровня согласования отпуска</span></div><div><strong>1</strong><span>вход через рабочий аккаунт Microsoft</span></div></div>
+        <div class="grid2">
+          <div><p class="lbl">Задача</p><p>Внутренние сервисы компании были разбросаны по ссылкам в чатах и почте, а отпуска и больничные оформлялись перепиской и таблицами. Нужно было одно место входа и прозрачный процесс заявок.</p></div>
+          <div><p class="lbl">Решение</p><p>Веб-портал на Python в Docker на собственном сервере. Вход через рабочий аккаунт Microsoft, без отдельных паролей. На главной быстрый доступ, группы сервисов и поиск. Модуль отпусков ведёт баланс, заявки, согласование и уведомления.</p></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Как проходит заявка на отпуск</p>
+        <div class="pipe"><div class="node"><b>Вход</b><small>рабочий аккаунт Microsoft, роль определяется по почте</small></div><div class="node"><b>Заявка</b><small>отпуск или больничный, дни и остаток считаются сразу</small></div><div class="node"><b>Руководитель</b><small>согласует или отклоняет с причиной</small></div><div class="node"><b>Бухгалтерия</b><small>второй уровень, выгрузка за год</small></div><div class="node"><b>Teams</b><small>личное сообщение с ссылкой на заявку</small></div></div>
+        <div class="grid2" style="margin-top:12px">
+          <div><p class="lbl">Что внутри портала</p><ul><li>Учёт и согласование отпусков и больничных</li><li>Единая точка входа во внутренние сервисы компании</li><li>Группы сервисов по направлениям и ролям, доступ по правам</li></ul></div>
+          <div><p class="lbl">Правила в модуле отпусков</p><ul><li>Лимит и тип договора у каждого сотрудника свои</li><li>Заявки не пересекаются, свою заявку согласовать нельзя</li><li>Календарь команды видит руководитель, всех сотрудников бухгалтерия</li><li>Корректировки остатка вносит администратор с обязательной причиной</li></ul></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Защита данных</p>
+        <ul><li>Вход только через рабочий аккаунт организации, отдельные пароли не хранятся.</li><li>Роли: сотрудник, руководитель, бухгалтер, администратор. Каждый видит только положенное, права проверяются на сервере, а не только в интерфейсе.</li><li>Доступ по HTTPS, сертификат продлевается автоматически.</li></ul>
+        <style>.pm{border:3px solid var(--olive);border-radius:20px;overflow:hidden;background:var(--card);font-size:12.5px;color:var(--ink);margin-top:10px}.pm-top{background:var(--ph);padding:10px 14px;font:800 15px var(--font-d)}.pm-body{padding:14px}.pm-grp{margin:0 0 8px;font:800 10px var(--font-d);letter-spacing:2px;color:var(--olive)}.pm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}.pm-cards div{border:2px solid var(--olive);border-radius:12px;padding:8px 10px}.pm-cards b{display:block}.pm-cards small{display:block;color:var(--soft)}.pm-cards strong{font:800 22px var(--font-d);color:var(--olive)}.pm-tabs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font:700 11px var(--font-d);letter-spacing:1px;color:var(--olive)}.pm-tabs .on{border-bottom:2px solid var(--olive)}.pm-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.pm-form span{border:2px solid var(--olive);border-radius:8px;padding:5px 10px}.pm-form .btn{background:var(--olive);color:var(--card);font-weight:700}.pm table{width:100%;border-collapse:collapse}.pm th{text-align:left;font:700 10px var(--font-d);letter-spacing:1px;color:var(--olive);padding:5px 8px}.pm td{padding:6px 8px}.pm tr:nth-child(even) td{background:var(--ph)}.pm-wrap{overflow-x:auto}</style>
+        <div class="pm" role="img" aria-label="Пример раздела Отпуск на вымышленных данных"><div class="pm-top">ОТПУСК</div><div class="pm-body"><div class="pm-tabs" role="tablist"><button type="button" class="on" data-p="0">МОИ ОТПУСКА</button><button type="button" data-p="1">ПЛАНИРОВАНИЕ</button><button type="button" data-p="2">НА СОГЛАСОВАНИЕ <i class="pm-badge">1</i></button><button type="button" data-p="3">КАЛЕНДАРЬ</button><button type="button" data-p="4">БУХГАЛТЕРИЯ</button><button type="button" data-p="5">СОТРУДНИКИ И НАСТРОЙКИ</button></div><style>.pm-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 2px;font:inherit;color:inherit;cursor:pointer}.pm-tabs button:hover{opacity:.7}.pm-tabs button.on{border-bottom-color:var(--olive)}.pmp{display:none}.pmp.on{display:block}.pm-act{border:2px solid var(--olive);background:none;color:var(--olive);border-radius:8px;padding:2px 8px;font:700 11px var(--font-d);cursor:pointer;margin-right:4px}.pm-act:hover{background:var(--olive);color:var(--card)}.pm-c2{border:2px solid var(--olive);border-radius:12px;padding:12px;margin-bottom:12px}.pm-hint{margin:0 0 8px;color:var(--soft);font-size:12px}.pm-badge{display:inline-block;background:var(--olive);color:var(--card);border-radius:10px;padding:0 6px;font:700 10px var(--font-d);font-style:normal}.pm-gt{font-size:11px;min-width:760px}.pm-gt th,.pm-gt td{border:1px solid var(--ph);padding:5px 2px;text-align:center}.pm-gt td:first-child,.pm-gt th:first-child{text-align:left;padding:5px 8px;white-space:nowrap}.pm-gt tr:nth-child(even) td{background:none}.pm-gt .g{background:var(--olive)!important}.pm-gt .w{background:repeating-linear-gradient(45deg,var(--olive) 0 3px,var(--card) 3px 6px)!important}.lg{display:inline-block;width:12px;height:12px;vertical-align:-2px;border:1px solid var(--olive);margin:0 4px 0 10px}.lg.g{background:var(--olive)}.lg.w{background:repeating-linear-gradient(45deg,var(--olive) 0 2px,var(--card) 2px 4px)}.pm-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px}.pm-cal b{font:700 10px var(--font-d);color:var(--olive);text-align:center}.pm-cal span{border:1px solid var(--ph);border-radius:6px;padding:6px 0;text-align:center}.pm-cal .v{background:var(--olive);color:var(--card)}.pm-cal .s{background:var(--ph);font-weight:700}</style><div class="pmp on" data-p="0"><div class="pm-cards"><div><small>Остаток на 2026 год</small><strong>14</strong> из 22 дн.<small>использовано 8 · на согласовании 0</small></div><div><small>Остаток на 2027 год</small><strong>22</strong> из 22 дн.<small>использовано 0 · на согласовании 0</small></div></div><p class="pm-grp">НОВАЯ ЗАЯВКА</p><div class="pm-form"><span>С: дд.мм.гггг</span><span>По: дд.мм.гггг</span><span>Тип: Отпуск, с лимита</span><span>Заявление: файл или шаблон DOCX</span><span class="btn">Отправить на согласование</span></div><p class="pm-grp">МОИ ЗАЯВКИ</p><div class="pm-wrap"><table><thead><tr><th>Период</th><th>Дней</th><th>Тип</th><th>Статус</th><th>Решения</th></tr></thead><tbody><tr><td>10.03 – 14.03</td><td>5</td><td>Отпуск, с лимита</td><td><span class="st ok">Согласовано</span></td><td>Руководитель: Иванов И. · Бухгалтер: Петрова А.</td></tr><tr><td>02.06 – 03.06</td><td>2</td><td>Больничный, вне лимита</td><td><span class="st">У бухгалтера</span></td><td>Руководитель: Иванов И.</td></tr></tbody></table></div></div><div class="pmp" data-p="1"><div class="pm-c2"><p class="pm-grp">ЗАПЛАНИРОВАТЬ ОТПУСК</p><p class="pm-hint">Для отпуска, который начнётся позже чем через 14 дн. План виден вам и вашему руководителю: так он заранее видит пересечения в команде. Это ещё не заявка: когда откроется окно подачи, придёт напоминание.</p><div class="pm-form"><span>С: дд.мм.гггг</span><span>По (включительно): дд.мм.гггг</span></div><div class="pm-form"><span style="flex:1">Комментарий (необязательно)</span><span class="btn">Запланировать</span></div></div><div class="pm-c2"><p class="pm-grp">МОИ ПЛАНЫ</p><p class="pm-hint">Планов пока нет.</p></div></div><div class="pmp" data-p="2"><div class="pm-c2"><p style="margin:0 0 6px"><b>Сотрудник Е</b> 28.12 – 30.12, 3 дн. <span class="st">Ждёт руководителя</span></p><p class="pm-hint">Отпуск, с лимита · Внештатный · с учётом этой заявки останется 1 из 22</p><p style="margin:6px 0">Заявление: <span class="st">не приложено</span></p><p style="margin:6px 0"><span class="st">В эти даты у команды:</span> Сотрудник Д (15.12 – 31.12)</p><div class="pm-form"><span style="flex:1;min-height:40px">Комментарий (при отказе обязателен)</span></div><p style="margin:0"><button type="button" class="pm-act" data-r="Согласовано">Согласовать</button><button type="button" class="pm-act" data-r="Отклонено">Отклонить</button></p></div></div><div class="pmp" data-p="3"><p class="pm-grp">ДЕКАБРЬ 2026</p><div class="pm-wrap"><table class="pm-gt"><thead><tr><th>Сотрудник</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th></tr></thead><tbody><tr><td>Сотрудник А</td><td colspan="13"></td><td colspan="5" class="g"></td><td colspan="13"></td></tr><tr><td>Сотрудник Б</td><td colspan="17"></td><td colspan="7" class="g"></td><td colspan="7"></td></tr><tr><td>Сотрудник В</td><td colspan="4" class="g"></td><td colspan="27"></td></tr><tr><td>Сотрудник Г</td><td colspan="31"></td></tr><tr><td>Сотрудник Д</td><td colspan="14"></td><td colspan="17" class="g"></td></tr><tr><td>Сотрудник Е</td><td colspan="27"></td><td colspan="3" class="w"></td><td colspan="1"></td></tr><tr><td>Сотрудник Ж</td><td colspan="6"></td><td colspan="10" class="g"></td><td colspan="15"></td></tr></tbody></table></div><p class="pm-hint"><i class="lg g"></i> согласовано <i class="lg w"></i> ждёт решения <i class="lg p"></i> запланировано</p><div class="pm-c2"><p class="pm-grp">ПЕРЕСЕЧЕНИЯ ОТПУСКОВ</p><ul style="margin:0;padding-left:18px"><li><b>Сотрудник Ж</b> и <b>Сотрудник А</b> (согласовано): 14.12 – 16.12</li><li><b>Сотрудник А</b> и <b>Сотрудник Б</b> (согласовано): 18.12</li></ul></div></div><div class="pmp" data-p="4"><div class="pm-c2"><div class="pm-form"><span>Год: 2026</span><span>Статус: Все</span><span>Сотрудник: имя или почта</span><button type="button" class="pm-act" data-r="Выгрузка готова">Скачать CSV за 2026</button></div></div><div class="pm-c2"><p class="pm-grp">ПОДАТЬ ЗАЯВКУ ЗА СОТРУДНИКА (ВНЕ ПРАВИЛ)</p><p class="pm-hint">Для случаев, когда нужно оформить задним числом или вне срока подачи. Причина обязательна и видна в заявке. Пересечения с другими отпусками проверяются. Дальше заявка идёт по обычной цепочке согласования.</p><div class="pm-form"><span>Сотрудник</span><span>Тип: Отпуск, с лимита</span><span>Начало</span><span>Конец</span><span>Причина (обязательно)</span><span class="btn">Оформить</span></div></div><div class="pm-c2"><p class="pm-grp">ОСТАТКИ ШТАТНЫХ НА СЕГОДНЯ</p><p class="pm-hint">Дни копятся помесячно с даты приёма и не сгорают. Использованные ранее дни внесены корректировкой.</p><div class="pm-wrap"><table><thead><tr><th>Сотрудник</th><th>Начислено</th><th>Использовано</th><th>На согласовании</th><th>Остаток</th><th>След. начисление</th></tr></thead><tbody><tr><td>Сотрудник А</td><td>35</td><td>20</td><td>0</td><td><b>15</b></td><td>14.01.2027</td></tr><tr><td>Сотрудник Б</td><td>21</td><td>2</td><td>0</td><td><b>19</b></td><td>01.01.2027</td></tr><tr><td>Сотрудник В</td><td>14</td><td>16</td><td>0</td><td><b>-2</b></td><td>27.12.2026</td></tr></tbody></table></div></div></div><div class="pmp" data-p="5"><p class="pm-grp">СОТРУДНИКИ</p><div class="pm-wrap"><table><thead><tr><th>Сотрудник</th><th>Роль</th><th>Лимит, дн.</th><th>Договор</th></tr></thead><tbody><tr><td>Сотрудник А</td><td>Сотрудник</td><td>22</td><td>Трудовой</td></tr><tr><td>Сотрудник Б</td><td>Руководитель</td><td>22</td><td>Трудовой</td></tr><tr><td>Сотрудник В</td><td>Сотрудник</td><td>14</td><td>Гражданско-правовой</td></tr></tbody></table></div><p style="margin:10px 0 0;color:var(--soft)">Корректировка остатка: только администратор, причина обязательна.</p></div></div></div>
+        <p class="note"><b>Все данные в примерах тестовые и ненастоящие.</b> Имена и цифры выдуманы.</p>
+        <p class="lbl" style="margin-top:20px">Реальный интерфейс</p>
+        <div class="shots"><figure><img src="img/vac-plan.jpg" alt="Вкладка Планирование" loading="lazy"><figcaption>Планирование: план виден сотруднику и руководителю, пересечения видны заранее.</figcaption></figure><figure><img src="img/vac-approve.jpg" alt="Вкладка На согласование" loading="lazy"><figcaption>Согласование: руководитель видит остаток, пересечения с командой и статус заявления, при отказе обязателен комментарий.</figcaption></figure><figure><img src="img/vac-cal.jpg" alt="Календарь отпусков команды" loading="lazy"><figcaption>Календарь команды: согласованные и ожидающие отпуска, выходные и праздники. Имена скрыты.</figcaption></figure><figure><img src="img/vac-acc.jpg" alt="Вкладка Бухгалтерия" loading="lazy"><figcaption>Бухгалтерия: выгрузка в CSV, заявка за сотрудника вне правил, остатки и начисления. Имена скрыты.</figcaption></figure></div>
+        <div class="tags"><span>Python</span><span>Docker</span><span>Nginx</span><span>Microsoft 365 (SSO)</span><span>Power Automate</span><span>Teams</span></div>
+      </article>
+
+      <article class="case" id="c-cab">
+        <h2>Портал сотрудника в CRM</h2>
+        <div class="metrics"><div><strong>4</strong><span>направления бизнеса в одном интерфейсе</span></div><div><strong>14</strong><span>разделов: сегодня, B2C, B2B, сводка</span></div></div>
+        <div class="grid2">
+          <div><p class="lbl">Задача</p><p>В CRM четыре направления бизнеса со своими воронками, и «мои» записи сотрудника определяются по разным полям: владелец, консультант, пресейл. Стандартные дашборды этого не учитывают, поэтому сотруднику нужно одно место, где собраны его проекты, клиенты и задачи с доступом по ролям.</p></div>
+          <div><p class="lbl">Решение</p><p>Персонализированный портал встроен в CRM как веб-вкладка и доступен отдельным сайтом, вход через аккаунт Zoho. Главный экран «Сегодня»: встречи, задачи и просрочки, сделки и счета, которые нельзя забыть, нетворк, с кем пора связаться, и блок качества данных по своим записям. Отдельные разделы по направлениям (B2C, B2B) и сводка по компании для руководства. Данные берутся из CRM, только чтение. Добавлена AI-сводка дня.</p></div>
+        </div>
+        <p class="lbl" style="margin-top:20px">Схема</p>
+        <p class="lbl" style="margin-top:20px">Почему не стандартные средства CRM</p>
+        <ul><li>Встроенный набор функций CRM ограничен и не заточен под воронки сразу нескольких направлений с разной логикой стадий и полей.</li><li>Особенно заметно это в HR-направлениях: клиенты, проекты, счета и контакты лежат в разных модулях, а стандартные отчёты и дашборды собирают их вместе плохо.</li><li>«Мои» записи сотрудника нельзя выбрать одним фильтром по владельцу, так как роль в сделке задаётся разными полями.</li><li>Собственная веб-вкладка собирает данные из нескольких модулей по собственной логике и показывает каждому только его.</li></ul>
+        <div class="pipe"><div class="node"><b>Вход</b><small>аккаунт Zoho, доступ только для сотрудников</small></div><div class="node"><b>Zoho API</b><small>данные из CRM, только чтение</small></div><div class="node"><b>Сборка по роли</b><small>«мои» записи по разным полям и направлениям</small></div><div class="node"><b>Экраны</b><small>Сегодня, B2C, B2B, Сводка</small></div><div class="node"><b>Доставка</b><small>веб-вкладка в CRM и отдельный сайт</small></div></div>
+        <style>.mock{display:grid;grid-template-columns:150px 1fr;border:3px solid var(--olive);border-radius:20px;overflow:hidden;background:var(--card);font-size:12.5px;color:var(--ink)}.mk-side{background:var(--ph);padding:12px 0;display:flex;flex-direction:column}.mk-side b{font:800 10px var(--font-d);letter-spacing:2px;color:var(--olive);padding:10px 14px 4px}.mk-side span{padding:5px 14px}.mk-side span.on{background:var(--card);font-weight:700}.mk-main{padding:14px 16px;min-width:0}.mk-head{font:800 18px var(--font-d);margin-bottom:12px}.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}.mk-kpis div{border:2px solid var(--olive);border-radius:12px;padding:8px 10px}.mk-kpis small{display:block;color:var(--soft);font-size:11px}.mk-kpis strong{font:800 20px var(--font-d);color:var(--olive)}.mk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.mk-cols h4{margin:0 0 6px;font:800 10px var(--font-d);letter-spacing:2px;color:var(--olive)}.mk-cols p{margin:0;padding:6px 0;display:flex;justify-content:space-between;gap:8px}.mk-late{color:var(--olive);font-weight:700}@media (max-width:640px){.mock{grid-template-columns:1fr}.mk-side{display:none}}</style>
+        <div class="mock" role="img" aria-label="Пример экрана Сегодня на вымышленных данных"><div class="mk-side"><b>РАБОТА</b><span class="on">Сегодня</span><b>B2C</b><span>Воронка продаж</span><span>Показатели</span><span>Активные клиенты</span><b>B2B</b><span>Деньги</span><span>КП</span><span>Форкаст</span><b>КОМПАНИЯ</b><span>Сводка</span></div><div class="mk-main"><div class="mk-head">СЕГОДНЯ</div><div class="mk-kpis"><div><small>Оплачено аудитов, неделя</small><strong>3</strong></div><div><small>Принято офферов, неделя</small><strong>2</strong></div><div><small>Сделки в продаже</small><strong>24</strong></div><div><small>Ожидаю оплат</small><strong>1,2 млн ₽</strong></div></div><div class="mk-cols"><div><h4>ЧТО ТРЕБУЕТ ВНИМАНИЯ</h4><p><span>Клиент А</span><span class="mk-late">120 000 ₽ · просрочен 12 дн.</span></p><p><span>Клиент Б</span><span class="mk-late">85 000 ₽ · просрочен 4 дн.</span></p><p><span>Клиент В</span><span>анкета получена · 18 дн.</span></p></div><div><h4>ПРОВЕРЬТЕ У СЕБЯ</h4><p><span>Просроченные счета</span><b>4</b></p><p><span>Застрявшие КП</span><b>3</b></p><p><span>КП без суммы</span><b>2</b></p></div><div><h4>МОЙ НЕТВОРК</h4><p><span>Контакт Г</span><span class="mk-late">нет касаний</span></p><p><span>Контакт Д</span><span>следующий шаг: 29.03</span></p></div></div></div></div>
+        <p class="note">Пример интерфейса на вымышленных данных.</p>
+        <p class="lbl" style="margin-top:20px">Реальный интерфейс</p>
+        <div class="shots"><figure><img src="img/cab-1.jpg" alt="Экран Сегодня: сводка дня, что требует внимания, мой нетворк" loading="lazy"><figcaption>Экран «Сегодня»: показатели, записи в зоне внимания, проверка данных и нетворк. Имена и суммы скрыты.</figcaption></figure><figure style="max-width:420px"><img src="img/cab-0.jpg" alt="Страница входа в портал через аккаунт Zoho" loading="lazy"><figcaption>Вход через аккаунт Zoho, доступ только для сотрудников.</figcaption></figure></div>
+        <div class="tags"><span>Python</span><span>JavaScript</span><span>Docker</span><span>Zoho API</span></div>
+      </article>
+    </section>
+
+    <section class="view" id="v-contact">
+                  <div class="row"><b>@</b><div>iamnikitakrylov@gmail.com</div></div>
+      <div class="row"><b><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2 10.5l6.5 2.3 2 7.2 3-4 4.5 3.5L22 2Zm-4.2 3.9-8.3 6.4-.6 3.1-1-3 9.9-6.5Z"/></svg></b><div><a href="https://t.me/krylovnikita">@krylovnikita</a></div></div>
+      <div class="row"><b><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></b><div>+7 962 470-56-64</div></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var views=['home','about','cases','contact'];
+  var cases=['parser','agent','pay','cab','portal'];
+  function show(v){
+    if(views.indexOf(v)<0)v='home';
+    views.forEach(function(n){document.getElementById('v-'+n).classList.toggle('on',n===v)});
+    document.querySelectorAll('.nav button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.go===v?'true':'false')});
+  }
+  function showCase(c){
+    cases.forEach(function(n){document.getElementById('c-'+n).classList.toggle('on',n===c)});
+    document.querySelectorAll('.chips button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.case===c?'true':'false')});
+  }
+  function route(){
+    var h=(location.hash||'').slice(1);
+    if(h.indexOf('case-')===0&&cases.indexOf(h.slice(5))>=0){show('cases');showCase(h.slice(5));}
+    else show(h);
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.go;route();window.scrollTo(0,0)})});
+  document.querySelectorAll('[data-case]').forEach(function(b){b.addEventListener('click',function(){location.hash='case-'+b.dataset.case;route()})});
+  window.addEventListener('hashchange',route);
+  document.querySelectorAll('.pm-tabs button').forEach(function(b){b.addEventListener('click',function(){var m=b.closest('.pm');m.querySelectorAll('.pm-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});m.querySelectorAll('.pmp').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p)})})});
+  document.querySelectorAll('.pm-act').forEach(function(b){b.addEventListener('click',function(){var t=document.createElement('span');t.className='st ok';t.textContent=b.dataset.r;b.parentNode.innerHTML='';b.parentNode.appendChild(t);});});
+  route();
+})();
+</script>
+</body>
+</html>
